@@ -1,13 +1,20 @@
+from pathlib import Path
+
+import yaml
 from django.shortcuts import render
-from .db import menu
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 # 1
 def home(request):
-    
-    return render(request,'pages/index.html',{"menu":menu})
+    menu_file = BASE_DIR / "data" / "menu.yaml"
+    with menu_file.open("r", encoding="utf-8") as m:
+        menu = yaml.safe_load(m)
+    return render(request, "pages/index.html", {"menu": menu["menu"]})
 
 # 2
 def about(request):
-    return render (request,"'pages/about.html")
+    return render(request, "pages/about.html")
 # درباره ما
 
 # 3
@@ -90,40 +97,22 @@ def checkout(request):
 # سبد خرید
 
 # 13
-def categories (request):
-
-    cates =[
+def categories(request):
+    cates = [
         {
-            "title":"محصولات دیجیتال",
-            "url":"http://127.0.0.1:8000/digital",
+            "title": "محصولات دیجیتال",
+            "url": "http://127.0.0.1:8000/digital",
         },
         {
-            "title":"فرهنگی و هنری",
-            "url":"http://127.0.0.1:8000/art_culture",
+            "title": "فرهنگی و هنری",
+            "url": "http://127.0.0.1:8000/art_culture",
         },
         {
-            "title":"پوشاک و مد",
-            "url":"http://127.0.0.1:8000/fashion/",
+            "title": "پوشاک و مد",
+            "url": "http://127.0.0.1:8000/fashion/",
         },
-        # {
-        #     "title":"supermarket",
-        #     "url":"http://127.0.0.1:8000/supermarket",
-        # },
-        # {
-        #     "title":"checkout",
-        #     "url":"http://127.0.0.1:8000/checkout",
-        # },
-        # {
-        #     "title":"categories",
-        #     "url":"http://127.0.0.1:8000/categories",
-        # },
-        # {
-        #     "title":"user",
-        #     "url":"http://127.0.0.1:8000/user",
-        # },
-        ]
-
-    return render (request ,"pages/categories.html",{"menu":cates})
+    ]
+    return render(request, "pages/categories.html", {"menu": cates})
 # کتگوری ها
 
 # 14
