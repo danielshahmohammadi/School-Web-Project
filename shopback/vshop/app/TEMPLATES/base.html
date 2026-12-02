@@ -12,68 +12,37 @@
 
 <header class="viora-header">
     <nav class="viora-nav" dir="rtl">
-
         {% for n in menu %}
-
             {% if n.title == "دسته‌بندی‌ها" %}
-
                 <div class="viora-nav-dropdown">
-
-                    <a href="{{ n.url }}" class="viora-nav-item">
-                        <span>{{ n.title }}</span>
-                    </a>
-
+                    <a href="{{ n.url }}" class="viora-nav-item"><span>{{ n.title }}</span></a>
                     <div class="viora-dropdown-box">
                         <div class="viora-category-grid">
-
                             {% for category in categories %}
-
                                 <div class="viora-category-column">
-
-                                    <a href="{{ category.url }}" class="viora-category-title">
-                                        {{ category.title }}
-                                    </a>
-
+                                    <a href="{{ category.url }}" class="viora-category-title">{{ category.title }}</a>
                                     {% for child in category.children %}
-                                        <a href="{{ child.url }}" class="viora-category-link">
-                                            {{ child.title }}
-                                        </a>
+                                        <a href="{{ child.url }}" class="viora-category-link">{{ child.title }}</a>
                                     {% endfor %}
-
                                 </div>
-
                             {% endfor %}
-
                         </div>
                     </div>
-
                 </div>
-
             {% else %}
-
-                <a href="{{ n.url }}" class="viora-nav-item">
-                    {{ n.title }}
-                </a>
-
+                <a href="{{ n.url }}" class="viora-nav-item">{{ n.title }}</a>
             {% endif %}
-
         {% endfor %}
-
     </nav>
 </header>
 
-
-
 <main>
-
 {% block content %}
 {% endblock %}
-
 </main>
 
 
 <footer>
-
 </footer>
 
 
