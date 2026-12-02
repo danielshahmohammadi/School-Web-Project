@@ -1,0 +1,129 @@
+
+menu:
+  - title: "ثبت نام"
+    url: "/login/"
+    icon: "fa-solid fa-user-plus"
+    order: 1
+
+  - title: "لیست محصولات"
+    url: "/product_list/"
+    icon: "fa-solid fa-box-open"
+    order: 2
+
+  - title: "سوپرمارکت"
+    url: "/supermarket/"
+    icon: "fa-solid fa-basket-shopping"
+    order: 3
+
+  - title: "سبد خرید"
+    url: "/checkout/"
+    icon: "fa-solid fa-cart-shopping"
+    order: 4
+
+  - title: "دسته‌بندی‌ها"
+    url: "/categories/"
+    icon: "fa-solid fa-layer-group"
+    order: 5
+
+  - title: "پروفایل"
+    url: "/user/"
+    icon: "fa-solid fa-user"
+    order: 6
+
+  - title: "درباره ما"
+    url: "/about/"
+    icon: "fa-solid fa-circle-info"
+    order: 7
+
+
+categories:
+  - title: "کالای دیجیتال"
+    icon: "fa-solid fa-laptop"
+    url: "/digital/"
+    children:
+      - title: "موبایل و تبلت"
+        url: "/digital/mobile/"
+      - title: "لپ‌تاپ و کامپیوتر"
+        url: "/digital/computer/"
+      - title: "لوازم جانبی دیجیتال"
+        url: "/digital/accessories/"
+      - title: "صوتی و تصویری"
+        url: "/digital/audio-video/"
+      - title: "کنسول و بازی"
+        url: "/digital/gaming/"
+
+  - title: "مد و پوشاک"
+    icon: "fa-solid fa-shirt"
+    url: "/fashion/"
+    children:
+      - title: "لباس مردانه"
+        url: "/fashion/men/"
+      - title: "لباس زنانه"
+        url: "/fashion/women/"
+      - title: "لباس بچگانه"
+        url: "/fashion/kids/"
+      - title: "کیف و کفش"
+        url: "/fashion/bags-shoes/"
+      - title: "اکسسوری و زیورآلات"
+        url: "/fashion/accessories/"
+
+  - title: "خانه و آشپزخانه"
+    icon: "fa-solid fa-house"
+    url: "/home/"
+    children:
+      - title: "لوازم آشپزخانه"
+        url: "/home/kitchen/"
+      - title: "دکوراسیون"
+        url: "/home/decoration/"
+      - title: "لوازم برقی خانه"
+        url: "/home/appliances/"
+      - title: "مبلمان و سرویس خواب"
+        url: "/home/furniture/"
+
+  - title: "آرایشی و بهداشتی"
+    icon: "fa-solid fa-spa"
+    url: "/beauty/"
+    children:
+      - title: "مراقبت پوست"
+        url: "/beauty/skincare/"
+      - title: "مراقبت مو"
+        url: "/beauty/haircare/"
+      - title: "لوازم آرایشی"
+        url: "/beauty/makeup/"
+      - title: "عطر و ادکلن"
+        url: "/beauty/perfume/"
+
+  - title: "فرهنگی و هنری"
+    icon: "fa-solid fa-palette"
+    url: "/art_culture/"
+    children:
+      - title: "کتاب و ادبیات"
+        url: "/art_culture/books/"
+      - title: "لوازم هنری"
+        url: "/art_culture/art-supplies/"
+      - title: "صنایع دستی"
+        url: "/art_culture/handicrafts/"
+      - title: "موسیقی"
+        url: "/art_culture/music/"
+
+  - title: "ورزش و سفر"
+    icon: "fa-solid fa-person-hiking"
+    url: "/sports/"
+    children:
+      - title: "لوازم ورزشی"
+        url: "/sports/equipment/"
+      - title: "پوشاک ورزشی"
+        url: "/sports/clothing/"
+      - title: "کمپینگ و طبیعت‌گردی"
+        url: "/sports/camping/"
+
+  - title: "اسباب‌بازی و کودک"
+    icon: "fa-solid fa-child"
+    url: "/toys/"
+    children:
+      - title: "اسباب‌بازی"
+        url: "/toys/games/"
+      - title: "بازی فکری"
+        url: "/toys/puzzles/"
+      - title: "لوازم نوزاد"
+        url: "/toys/baby/"

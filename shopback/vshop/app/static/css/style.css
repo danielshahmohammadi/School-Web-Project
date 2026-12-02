@@ -1,6 +1,6 @@
-
+/* VIORA-TEST-2026 */
 /* ==============================
-   VIORA SHOP - NAVBAR DESIGN
+VIORA SHOP - NAVBAR DESIGN
 ================================ */
 
 /* فونت اصلی سایت */
@@ -115,4 +115,97 @@ body {
         font-size: 14px;
     }
 
+}
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('./fonts/Vazirmatn.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+/* ==============================
+VIORA CATEGORY DROPDOWN
+================================ */
+
+.viora-nav-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* باکس دسته‌بندی‌ها */
+.viora-dropdown-box {
+    position: absolute;
+    top: 100%;
+    right: 0;
+
+    width: 750px;
+    max-width: 90vw;
+
+    padding: 25px;
+    background: #ffffff;
+
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.10);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: all 0.25s ease;
+
+    z-index: 1000;
+}
+
+/* باز شدن باکس هنگام Hover */
+.viora-nav-dropdown:hover .viora-dropdown-box {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* چیدمان دسته‌بندی‌ها */
+.viora-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* ستون هر دسته */
+.viora-category-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* عنوان دسته */
+.viora-category-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #8b5cf6;
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: none;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* زیر دسته‌ها */
+.viora-category-link {
+    color: #555555;
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.viora-category-link:hover {
+    color: #8b5cf6;
+    transform: translateX(-4px);
 }

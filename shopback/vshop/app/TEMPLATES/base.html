@@ -4,25 +4,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <!-- Persian Font: Vazirmatn -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>    
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>فروشگاه</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
     
 
 <header class="viora-header">
-
     <nav class="viora-nav" dir="rtl">
 
         {% for n in menu %}
-            <a href="{{ n.url }}" class="viora-nav-item">
-                <i class="{{ n.icon }}"></i>
-            <span>{{ n.title }}</span></a>
+
+            {% if n.title == "دسته‌بندی‌ها" %}
+
+                <div class="viora-nav-dropdown">
+
+                    <a href="{{ n.url }}" class="viora-nav-item">
+                        <span>{{ n.title }}</span>
+                    </a>
+
+                    <div class="viora-dropdown-box">
+                        <div class="viora-category-grid">
+
+                            {% for category in categories %}
+
+                                <div class="viora-category-column">
+
+                                    <a href="{{ category.url }}" class="viora-category-title">
+                                        {{ category.title }}
+                                    </a>
+
+                                    {% for child in category.children %}
+                                        <a href="{{ child.url }}" class="viora-category-link">
+                                            {{ child.title }}
+                                        </a>
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <a href="{{ n.url }}" class="viora-nav-item">
+                    {{ n.title }}
+                </a>
+
+            {% endif %}
+
         {% endfor %}
+
     </nav>
 </header>
 

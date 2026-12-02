@@ -16,27 +16,32 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from app.views import home,about,product_list,contanct_use,supermarket,login,profile,orders,comments,favorites,ticketing_modal,checkout,categories,digital,art_culture,fashion,addresses,user,logout,rules_and_conditions
+
+from app import views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',home),
-    path('about/',about),
-    path('product_list/',product_list),
-    path('contanct_use/',contanct_use),
-    path('supermarket/',supermarket),
-    path('login/',login),
-    path('profile/',profile),
-    path('orders/',orders),
-    path('comments/',comments),
-    path('favorites/',favorites),
-    path('ticketing_modal/',ticketing_modal),
-    path('checkout/',checkout),
-    path('categories/',categories),
-    path('digital/',digital),
-    path('art_culture/',art_culture),
-    path('fashion/',fashion),
-    path('addresses/',addresses),
-    path('user/',user),
-    path('rules_and_conditions/',rules_and_conditions),
-    path('logout/',logout),
+    path('', views.home, name='home'),
+    path('about/', views.about, name='about'),
+    path('product_list/', views.product_list, name='product-list'),
+    path('contanct_use/', views.contanct_use, name='contact-use'),
+    path('contact/', views.contanct_use, name='contact'),
+    path('supermarket/', views.supermarket, name='supermarket'),
+    path('login/', views.login, name='login'),
+    path('profile/', views.profile, name='profile'),
+    path('orders/', views.orders, name='orders'),
+    path('comments/', views.comments, name='comments'),
+    path('favorites/', views.favorites, name='favorites'),
+    path('ticketing_modal/', views.ticketing_modal, name='ticketing-modal'),
+    path('checkout/', views.checkout, name='checkout'),
+    path('categories/', views.categories, name='categories'),
+    path('digital/', views.digital, name='digital'),
+    path('art_culture/', views.art_culture, name='art-culture'),
+    path('fashion/', views.fashion, name='fashion'),
+    path('addresses/', views.addresses, name='addresses'),
+    path('user/', views.user, name='user'),
+    path('rules_and_conditions/', views.rules_and_conditions, name='rules-and-conditions'),
+    path('logout/', views.logout, name='logout'),
+    path('<slug:category>/<slug:subcategory>/', views.category_detail, name='category-detail'),
+    path('<slug:category>/', views.category_detail, name='category-detail-root'),
 ]

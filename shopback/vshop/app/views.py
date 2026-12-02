@@ -1,16 +1,24 @@
 from pathlib import Path
 
 import yaml
+from django.http import Http404
 from django.shortcuts import render
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+NAVIGATION_FILE = BASE_DIR / "data" / "navigation.yaml"
+
+
+def load_navigation():
+    with NAVIGATION_FILE.open("r", encoding="utf-8") as navigation_file:
+        return yaml.safe_load(navigation_file) or {}
 # 1
 def home(request):
-    menu_file = BASE_DIR / "data" / "menu.yaml"
-    with menu_file.open("r", encoding="utf-8") as m:
-        menu = yaml.safe_load(m)
-    return render(request, "pages/index.html", {"menu": menu["menu"]})
+    navigation = load_navigation()
+    return render(request, "pages/index.html", {
+        "menu": navigation.get("menu", []),
+        "categories": navigation.get("categories", []),
+    })
 
 # 2
 def about(request):
@@ -42,27 +50,27 @@ def profile(request):
     prof = [
             {
                 "title":"سفارشات",
-                "url":"http://127.0.0.1:8000/orders",
+                "url":"/orders/",
             },
             {
                 "title":"کامنت ها",
-                "url":"http://127.0.0.1:8000/comments",
+                "url":"/comments/",
             },
             {
                 "title":"علاقه مندی ها",
-                "url":"http://127.0.0.1:8000/favorites/",
+                "url":"/favorites/",
             },
             {
                 "title":"آدرس های من",
-                "url":"http://127.0.0.1:8000/addresses",
+                "url":"/addresses/",
             },
             {
                 "title":"پنل کاربری",
-                "url":"http://127.0.0.1:8000/user",
+                "url":"/user/",
             },
             {
                 "title":"خروج از حساب کاربری",
-                "url":"http://127.0.0.1:8000/logout",
+                "url":"/logout/",
             },
 
     ]
@@ -98,21 +106,11 @@ def checkout(request):
 
 # 13
 def categories(request):
-    cates = [
-        {
-            "title": "محصولات دیجیتال",
-            "url": "http://127.0.0.1:8000/digital",
-        },
-        {
-            "title": "فرهنگی و هنری",
-            "url": "http://127.0.0.1:8000/art_culture",
-        },
-        {
-            "title": "پوشاک و مد",
-            "url": "http://127.0.0.1:8000/fashion/",
-        },
-    ]
-    return render(request, "pages/categories.html", {"menu": cates})
+    navigation = load_navigation()
+    return render(request, "pages/categories.html", {
+        "menu": navigation.get("menu", []),
+        "categories": navigation.get("categories", []),
+    })
 # کتگوری ها
 
 # 14
@@ -150,3 +148,20 @@ def logout (request):
 def rules_and_conditions (request):
     return render (request ,"pages/rules_and_conditions.html")
 #  قوانین و شرایط استفاده
+
+
+def category_detail(request, category, subcategory=None):
+    navigation = load_navigation()
+    category_data = next((item for item in navigation.get("categories", []) if item.get("url", "/").strip("/").split("/")[0] == category), None)
+    if category_data is None:
+        raise Http404("Category not found")
+    if subcategory is not None:
+        valid_subcategories = [item.get("url", "/").strip("/").split("/")[-1] for item in category_data.get("children", [])]
+        if subcategory not in valid_subcategories:
+            raise Http404("Subcategory not found")
+    return render(request, "pages/product_list.html", {
+        "menu": navigation.get("menu", []),
+        "categories": navigation.get("categories", []),
+        "selected_category": category,
+        "selected_subcategory": subcategory,
+    })
