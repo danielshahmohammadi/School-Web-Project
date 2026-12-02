@@ -5,7 +5,26 @@ VIORA SHOP - NAVBAR DESIGN
 
 /* فونت اصلی سایت */
 body {
+    margin: 0;
+    background-color: #F4F0EC;
     font-family: 'Vazirmatn', sans-serif;
+}
+
+main {
+    min-height: calc(100vh - 80px);
+}
+
+.viora-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.viora-page-title {
+    text-align: center;
+    color: #830000;
+    font-size: 24px;
 }
 
 /* هدر اصلی */
@@ -118,7 +137,7 @@ body {
 }
 @font-face {
     font-family: 'Vazirmatn';
-    src: url('./fonts/Vazirmatn.woff2') format('woff2');
+    src: url('../fonts/Vazirmatn[wght].woff2') format('woff2');
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;

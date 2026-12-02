@@ -10,8 +10,12 @@ NAVIGATION_FILE = BASE_DIR / "data" / "navigation.yaml"
 
 
 def load_navigation():
-    with NAVIGATION_FILE.open("r", encoding="utf-8") as navigation_file:
-        return yaml.safe_load(navigation_file) or {}
+    try:
+        with NAVIGATION_FILE.open("r", encoding="utf-8") as navigation_file:
+            navigation = yaml.safe_load(navigation_file)
+    except (OSError, yaml.YAMLError):
+        return {"menu": [], "categories": []}
+    return navigation if isinstance(navigation, dict) else {"menu": [], "categories": []}
 # 1
 def home(request):
     navigation = load_navigation()

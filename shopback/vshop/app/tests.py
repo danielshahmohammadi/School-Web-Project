@@ -18,8 +18,18 @@ class PageRoutesTests(SimpleTestCase):
                 self.assertEqual(response.status_code, 200)
 
     def test_category_subcategory_routes(self):
-        response = self.client.get('/digital/mobile/')
-        self.assertEqual(response.status_code, 200)
+        for path in (
+            '/digital/mobile/', '/fashion/men/', '/home/kitchen/',
+            '/beauty/skincare/', '/art_culture/books/',
+            '/sports/equipment/', '/toys/games/',
+        ):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+
+    def test_unknown_subcategory_returns_not_found(self):
+        response = self.client.get('/digital/not-real/')
+        self.assertEqual(response.status_code, 404)
 
     def test_unknown_category_returns_not_found(self):
         response = self.client.get('/unknown-category/')
